@@ -44,4 +44,26 @@ check('цель плана — встреча на производстве, а 
   assert.ok(/цель касания по плану/i.test(money), money);
 });
 
+
+// ── Прицельный прогон 2 (повтор той же версии) ──
+const s19 = SITUATIONS.find((x) => x.id === 19); const SRC19 = [s19.first, ...s19.steps.map((x) => x.text)].join('\n\n');
+const s22 = SITUATIONS.find((x) => x.id === 22); const SRC22 = [s22.first, s22.steps[0].text].join('\n\n');
+check('род: «Вы называли 650 — я вас услышал» у менеджера-женщины — на правку (общее правило «я … -л», не список глаголов)', () => {
+  const f = fixesOf([{ touchpoint_number: 4, channel: 'Звонок', body: 'Арсен, добрый день! Вы называли 650 — я вас услышал. 650 точно не смогу.' }], null, SRC19);
+  assert.ok(f.some((x) => /женщина/.test(x)), f.join(' | '));
+  const ok = fixesOf([{ touchpoint_number: 4, channel: 'Звонок', body: 'Арсен, добрый день! Вы называли 650 — я вас услышала. Я сама была на производстве.' }], null, SRC19);
+  assert.ok(!ok.some((x) => /женщина/.test(x)), ok.join(' | '));
+});
+check('выдуманная цена «вариант без монтажа — 120 000 ₽» (140 − «20» из даты) — на правку; «разница 20 тысяч» — можно', () => {
+  const f = fixesOf([{ touchpoint_number: 2, channel: 'Звонок', body: 'Тимур, привет! По деньгам: вариант без монтажа — 120 000 ₽. Это самовывоз.' }], null, SRC22);
+  assert.ok(f.some((x) => /120 000/.test(x)), f.join(' | '));
+  const ok = fixesOf([{ touchpoint_number: 2, channel: 'Звонок', body: 'Тимур, привет! Разница 20 000 ₽ — это монтаж и гарантия на него.' }], null, SRC22);
+  assert.ok(!ok.some((x) => /20 000/.test(x)), ok.join(' | '));
+});
+check('«по цене договорились», когда клиент торговался («давайте хотя бы 550») и согласия нет — на правку', () => {
+  const f = fixesOf([{ touchpoint_number: 3, channel: 'Звонок', body: 'Игорь Петрович, добрый день! Мы с вами уже видели производство, по цене договорились, слот держим. Что ещё останавливает?' }], null, SRC18);
+  assert.ok(f.some((x) => /по цене не договорились/i.test(x)), f.join(' | '));
+  assert.ok(!fixesOf([{ touchpoint_number: 3, channel: 'Звонок', body: 'Игорь Петрович, добрый день! Оплата 70/30 вас устраивает, остался вопрос цены. Что скажете?' }], null, SRC18).some((x) => /по цене не договорились/i.test(x)));
+});
+
 console.log(`targeted2811: ${n} проверок пройдено`);

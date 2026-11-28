@@ -387,8 +387,14 @@ function inventedSums(text, sourceText) {
     if (n) src.push(n, n * 1000);
   }
   src.push(5000); // замер 5000 ₽ — факт компании (владелец 17.11)
-  const ok = (v) => src.some((a) => Math.abs(a - v) <= 1 || src.some((b) => Math.abs(Math.abs(a - b) - v) <= 1));
-  const bad = sumsOf(text).filter((x) => x.rub >= 5000 && !ok(x.rub)).map((x) => x.raw);
+  // Прицельный 28.11 («Fade»): «вариант без монтажа — 120 000 ₽» проходил как 140 000 − «20» (из даты). Разница двух чисел —
+  // только когда в тексте правда речь о разнице («разница 40 тысяч», «дешевле на 20»).
+  const DIFF_RE = /разниц|дешевле на|дороже на|экономи[а-яё]* \S*|на \S*$|меньше на|больше на|переплат/i;
+  const exact = (v) => src.some((a) => Math.abs(a - v) <= 1);
+  const asDiff = (v) => src.some((a) => src.some((b) => Math.abs(Math.abs(a - b) - v) <= 1));
+  const T = String(text || '');
+  const ok = (x) => exact(x.rub) || (asDiff(x.rub) && DIFF_RE.test(T.slice(Math.max(0, T.indexOf(x.raw) - 40), T.indexOf(x.raw) + 2)));
+  const bad = sumsOf(text).filter((x) => x.rub >= 5000 && !ok(x)).map((x) => x.raw);
   return [...new Set(bad)];
 }
 const VARIANTS_CLAIM_RE = /(подготовил[а]?|собрал[а]?|сделал[а]?|отправил[а]?|прислал[а]?|там|вот|в кп)[^.!?\n]{0,40}(два|оба|2|три|3|несколько) вариант/i;
@@ -453,6 +459,12 @@ function findPlanIssues(messages, plan, sourceText = '', sentHistory = []) {
     }
     for (const f of require('./scenarios').checkScenario(t, p?.scenarios, { channel: String(m?.channel || p?.channel || ''), voiceOk: !noVoice, source: sourceText })) fixes.push(f);
     if (acceptsClientPrice(t, sourceText)) fixes.push(ACCEPT_FIX);
+    // Прицельный 28.11 («Дента Плюс»): «по цене договорились, слот держим», а клиент просил «давайте хотя бы 550» и
+    // согласия не было — выдумка итога торга.
+    if (/по цене (мы )?(уже |с вами )?(договорились|сошлись)|цен[ау] (уже )?согласовали|цена согласована/i.test(t)
+      && /давайте (хотя бы )?\d|сделаете[^.!?\n]{0,25}\d|у других \d|хочет ниже|цену хочет/i.test(String(sourceText || ''))
+      && !/по цене (мы )?(договорились|сошлись)|согласовал[аи]? (цену|скидку|уступку)|цен[ау] согласовали/i.test(String(sourceText || '')))
+      fixes.push('По цене не договорились: клиент торговался, согласия в переписке нет — не писать «по цене договорились». Сказать как есть: что согласовано (оплата 70/30, слот), а цену — открытым вопросом.');
     else if (concedesClientPrice(t, sourceText)) fixes.push(CONCEDE_FIX);
     if (require('./touchPlan').JUST_PRICE_RE.test(String(sourceText || '').slice(-1500)) && NO_ZOOM_RE.test(t)) fixes.push(NO_ZOOM_FIX);
     if (PREPAY_50_RE.test(t) && !PREPAY_50_RE.test(String(sourceText || '')) && !/70\s*\/\s*30[^.!?\n]{0,40}(не (подходит|устраивает|готов|можем)|отказ)|(не (подходит|устраивает|готов)|отказ)[^.!?\n]{0,40}70\s*\/\s*30/i.test(String(sourceText || ''))) fixes.push(PREPAY_FIX);
@@ -563,8 +575,13 @@ function findPlanIssues(messages, plan, sourceText = '', sentHistory = []) {
       if (/появилась (одна )?(идея|мысль)/i.test(t) || !KRUG_CALL_RE.test(t) || t.length > KRUG_SHOW_MAX) fixes.push(KRUG_SHOW_FIX);
     } else if (/кружок|видео/i.test(channel) && (KRUG_DETAIL_RE.test(t) || !KRUG_CALL_RE.test(t) || t.length > KRUG_MAX)) fixes.push(KRUG_FIX);
     // Род менеджера в глаголах от первого лица — один во всех касаниях.
-    const masc = firstPerson(t, MASC_RE);
-    const fem = firstPerson(t, FEM_RE);
+    // Прицельный 28.11: «Вы называли 650 — я вас услышал» у менеджера-женщины — список глаголов каждый прогон отставал
+    // («рад», «подбирал», «услышал»). Общее правило: «я» + до двух слов + глагол прошедшего времени.
+    const I_PAST = (end) => new RegExp(`(?:^|[^а-яё])я\\s+(?:(?:вас|вам|вами|его|её|ее|их|уже|сам|сама|тоже|сразу|ещё|еще|не|лично|специально|как раз|честно)\\s+){0,2}([а-яё]{3,}(?:${end}))(?=[^а-яё]|$)`, 'gi');
+    const NOT_VERB_RE = /^(рад|мал|цел|смел|бел|весел|зол|ала|сила|мила|была)$/i;
+    const genericOf = (end) => [...t.matchAll(I_PAST(end))].map((x) => x[1]).filter((w) => !NOT_VERB_RE.test(w));
+    const masc = [...new Set([...firstPerson(t, MASC_RE), ...genericOf('л|лся')])];
+    const fem = [...new Set([...firstPerson(t, FEM_RE), ...genericOf('ла|лась')])];
     if (gender === 'f' && masc.length) fixes.push(`Менеджер — женщина (по её словам в материалах): «${masc.slice(0, 3).join('», «')}» → в женском роде («проверила», «поняла», «посчитала»).`);
     else if (gender === 'm' && fem.length) fixes.push(`Менеджер — мужчина (по его словам в материалах): «${fem.slice(0, 3).join('», «')}» → в мужском роде.`);
     else if (!gender && masc.length && fem.length) fixes.push(`В одном касании глаголы менеджера в разном роде («${masc[0]}» и «${fem[0]}») — привести к одному.`);
