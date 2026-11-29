@@ -592,7 +592,60 @@ async function rejudge(file) {
   console.log(`Готово: eval-report/report.md. Цена: $${calls.reduce((a, c) => a + c.cost, 0).toFixed(2)}`);
 }
 
+// --compare <A.json> <B.json> (29.11, решение владельца «деградацию исключить»): парное сравнение вместо процентов.
+// Переоценка 29.11 показала: прицельный прогон (≈110 касаний) не различает разницу меньше ~12 п.п. — 74% против 68%
+// укладывается в одну стандартную ошибку. Здесь судья видит оба набора касаний одной ситуации рядом (порядок A/B
+// случайный, 3 голоса) и отвечает, какой владелец отправил бы с меньшими правками. Цена — около $0,03 за ситуацию.
+async function compareRuns(fileA, fileB) {
+  const A = JSON.parse(fs.readFileSync(fileA, 'utf8')); const B = JSON.parse(fs.readFileSync(fileB, 'utf8'));
+  const client = provider.createClient();
+  const { getAgentConfig } = require(path.join(ROOT, 'llm', 'registry.js'));
+  const model = getAgentConfig('reviewer').model;
+  const setsOf = (r) => [...(r.first_round ? [{ set: 'до ответа клиента', touches: r.first_round.touches }] : []),
+    ...(r.stages || []).slice(0, r.first_round ? -1 : undefined).map((x, i) => ({ set: `после шага ${i + 1}`, touches: x.touches })),
+    { set: r.first_round || (r.stages || []).length ? 'последний ход' : 'весь путь', touches: r.touches }]
+    .map((x) => ({ set: x.set, touches: (x.touches || []).map((t) => ({ n: t.touchpoint_number, channel: t.channel, timing: t.timing, body: t.body })) }));
+  const SYS = `${RUBRIC}\n\nЗАДАЧА СЕЙЧАС — НЕ оценка каждого касания, а сравнение. Тебе даны два варианта касаний (X и Y) для ОДНОЙ ситуации — их написали две версии Клоузера. Реши, какой вариант владелец отправил бы клиентам с меньшими правками и меньшим риском (грубые ошибки рубрики весят больше всего, потом — живость, конкретика, ход к сделке). Ответ — только JSON: {"winner": "X" | "Y" | "равно", "why": "1–2 фразы"}.`;
+  fs.mkdirSync(OUT, { recursive: true });
+  const results = [];
+  for (const ra of A.results || []) {
+    if (ONLY && !ONLY.has(ra.id)) continue;
+    const rb = (B.results || []).find((x) => x.id === ra.id);
+    const sit = SITUATIONS.find((x) => x.id === ra.id);
+    if (!rb || !sit || !(ra.touches || []).length || !(rb.touches || []).length) continue;
+    const votes = [];
+    for (const [k, swap] of [[0, false], [1, true], [2, Math.random() < 0.5]]) {
+      const [X, Y] = swap ? [rb, ra] : [ra, rb];
+      const user = JSON.stringify({ situation: sit.title, today: process.env.KLOUZER_TODAY, deal: sit.deal,
+        conversation: sit.steps ? [sit.first, ...sit.steps.map((x) => `--- ${x.label} (сегодня ${x.today}) ---\n${x.text}`)].join('\n\n') : [sit.first, sit.reply].filter(Boolean).join('\n\n--- ответ клиента ---\n\n'),
+        X: setsOf(X), Y: setsOf(Y) }, null, 1);
+      const startedAt = Date.now();
+      try {
+        const r = await client.messages.create({ model, max_tokens: 600, temperature: k === 0 ? 0 : 0.3, system: SYS, messages: [{ role: 'user', content: user }], ...PROVIDER.extraParams });
+        calls.push({ situation: sit.id, agent: 'compare', model, usage: r.usage, ms: Date.now() - startedAt, cost: costOf(model, r.usage) });
+        const text = r.content.filter((c) => c.type === 'text').map((c) => c.text || '').join('');
+        const v = JSON.parse((text.match(/\{[\s\S]*\}/) || [text])[0]);
+        const w = v.winner === 'равно' ? 'равно' : ((v.winner === 'X') !== swap ? 'A' : 'B');
+        votes.push({ winner: w, why: v.why });
+      } catch (e) { votes.push({ winner: '?', why: e.message }); }
+    }
+    const cnt = (w) => votes.filter((v) => v.winner === w).length;
+    const winner = cnt('?') >= 2 ? 'ошибка' : cnt('A') >= 2 ? 'A' : cnt('B') >= 2 ? 'B' : 'равно';
+    results.push({ id: sit.id, title: sit.title, winner, votes });
+    console.log(`← ${sit.id}: ${winner} (${votes.map((v) => v.winner).join(' ')})`);
+  }
+  const a = results.filter((r) => r.winner === 'A').length; const b = results.filter((r) => r.winner === 'B').length;
+  const L = [`# Парное сравнение: A = ${path.basename(path.dirname(fileA)) || fileA}, B = ${path.basename(path.dirname(fileB)) || fileB}`, '',
+    `**Ситуаций: ${results.length}. Лучше A: ${a}, лучше B: ${b}, равно: ${results.filter((r) => r.winner === 'равно').length}, сбой: ${results.filter((r) => r.winner === 'ошибка').length}.** Цена: $${calls.reduce((s, c) => s + c.cost, 0).toFixed(2)}.`, '',
+    '| # | Ситуация | Итог | Голоса | Почему (первый голос) |', '|---|---|---|---|---|',
+    ...results.map((r) => `| ${r.id} | ${String(r.title).slice(0, 40)} | **${r.winner}** | ${r.votes.map((v) => v.winner).join(' ')} | ${String(r.votes[0]?.why || '').replace(/\|/g, '/').slice(0, 200)} |`)];
+  fs.writeFileSync(path.join(OUT, 'report.md'), L.join('\n'));
+  fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({ compare: [fileA, fileB], calls, results }, null, 1));
+  console.log(`Готово. Лучше A: ${a}, B: ${b}. Цена: $${calls.reduce((s, c) => s + c.cost, 0).toFixed(2)}`);
+}
+
 async function main() {
+  if (argVal('--compare')) { const i = args.indexOf('--compare'); return compareRuns(args[i + 1], args[i + 2]); }
   if (argVal('--rejudge')) return rejudge(argVal('--rejudge'));
   const list = SITUATIONS.filter((s) => !ONLY || ONLY.has(s.id));
   fs.mkdirSync(OUT, { recursive: true });
