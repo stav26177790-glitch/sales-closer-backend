@@ -85,7 +85,9 @@ jobs:
             git worktree add --orphan -b eval-reports /tmp/rep
           fi
           mkdir -p "/tmp/rep/$DIR" && cp -r eval-report/. "/tmp/rep/$DIR/"
-          cd /tmp/rep && git add -A && git commit -qm "eval $DIR" && git push -q origin eval-reports
+          cd /tmp/rep && git add -A && git commit -qm "eval $DIR"
+          # 29.11: три прогона параллельно — третий не смог отправить отчёт («cannot lock ref»). Повтор с подтягиванием.
+          for i in 1 2 3 4 5; do git push -q origin HEAD:eval-reports && break; sleep $((i * 3)); git pull -q --rebase origin eval-reports; done
       - name: Отчёт
         if: always()
         uses: actions/upload-artifact@v4
