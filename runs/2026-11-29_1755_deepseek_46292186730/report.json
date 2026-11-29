@@ -1,0 +1,674 @@
+{
+ "compare": [
+  "/tmp/a/report.json",
+  "/tmp/b/report.json"
+ ],
+ "calls": [
+  {
+   "situation": 13,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 24320,
+    "output_tokens": 86,
+    "service_tier": "standard"
+   },
+   "ms": 2392,
+   "cost": 0.0007739600000000001
+  },
+  {
+   "situation": 13,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 24320,
+    "output_tokens": 116,
+    "service_tier": "standard"
+   },
+   "ms": 2622,
+   "cost": 0.0008333599999999999
+  },
+  {
+   "situation": 13,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 24320,
+    "output_tokens": 105,
+    "service_tier": "standard"
+   },
+   "ms": 2315,
+   "cost": 0.0008115799999999999
+  },
+  {
+   "situation": 13,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 24320,
+    "output_tokens": 80,
+    "service_tier": "standard"
+   },
+   "ms": 1714,
+   "cost": 0.0007620799999999999
+  },
+  {
+   "situation": 17,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 41216,
+    "output_tokens": 76,
+    "service_tier": "standard"
+   },
+   "ms": 1886,
+   "cost": 0.001066472
+  },
+  {
+   "situation": 17,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 41216,
+    "output_tokens": 116,
+    "service_tier": "standard"
+   },
+   "ms": 2868,
+   "cost": 0.001145672
+  },
+  {
+   "situation": 17,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 41216,
+    "output_tokens": 62,
+    "service_tier": "standard"
+   },
+   "ms": 2053,
+   "cost": 0.001038752
+  },
+  {
+   "situation": 17,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 41216,
+    "output_tokens": 69,
+    "service_tier": "standard"
+   },
+   "ms": 1668,
+   "cost": 0.001052612
+  },
+  {
+   "situation": 18,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 96,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 141,
+    "service_tier": "standard"
+   },
+   "ms": 2529,
+   "cost": 0.0011648119999999999
+  },
+  {
+   "situation": 18,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 96,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 89,
+    "service_tier": "standard"
+   },
+   "ms": 2495,
+   "cost": 0.0010618519999999998
+  },
+  {
+   "situation": 18,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 96,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 138,
+    "service_tier": "standard"
+   },
+   "ms": 2730,
+   "cost": 0.0011588719999999998
+  },
+  {
+   "situation": 18,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 96,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 114,
+    "service_tier": "standard"
+   },
+   "ms": 2458,
+   "cost": 0.001111352
+  },
+  {
+   "situation": 19,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 72,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 38912,
+    "output_tokens": 81,
+    "service_tier": "standard"
+   },
+   "ms": 2537,
+   "cost": 0.001063964
+  },
+  {
+   "situation": 19,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 72,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 38912,
+    "output_tokens": 109,
+    "service_tier": "standard"
+   },
+   "ms": 2513,
+   "cost": 0.001119404
+  },
+  {
+   "situation": 19,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 72,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 38912,
+    "output_tokens": 141,
+    "service_tier": "standard"
+   },
+   "ms": 2966,
+   "cost": 0.001182764
+  },
+  {
+   "situation": 19,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 72,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 38912,
+    "output_tokens": 119,
+    "service_tier": "standard"
+   },
+   "ms": 2821,
+   "cost": 0.001139204
+  },
+  {
+   "situation": 20,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35584,
+    "output_tokens": 91,
+    "service_tier": "standard"
+   },
+   "ms": 2465,
+   "cost": 0.0010402480000000001
+  },
+  {
+   "situation": 20,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35584,
+    "output_tokens": 79,
+    "service_tier": "standard"
+   },
+   "ms": 2372,
+   "cost": 0.0010164879999999999
+  },
+  {
+   "situation": 20,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35584,
+    "output_tokens": 81,
+    "service_tier": "standard"
+   },
+   "ms": 2618,
+   "cost": 0.001020448
+  },
+  {
+   "situation": 20,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35584,
+    "output_tokens": 121,
+    "service_tier": "standard"
+   },
+   "ms": 2638,
+   "cost": 0.001099648
+  },
+  {
+   "situation": 21,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 83,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 29440,
+    "output_tokens": 106,
+    "service_tier": "standard"
+   },
+   "ms": 2364,
+   "cost": 0.0009123399999999999
+  },
+  {
+   "situation": 21,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 83,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 29440,
+    "output_tokens": 105,
+    "service_tier": "standard"
+   },
+   "ms": 2387,
+   "cost": 0.0009103599999999999
+  },
+  {
+   "situation": 21,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 83,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 29440,
+    "output_tokens": 171,
+    "service_tier": "standard"
+   },
+   "ms": 3333,
+   "cost": 0.00104104
+  },
+  {
+   "situation": 21,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 83,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 29440,
+    "output_tokens": 81,
+    "service_tier": "standard"
+   },
+   "ms": 2024,
+   "cost": 0.0008628399999999999
+  },
+  {
+   "situation": 22,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35072,
+    "output_tokens": 78,
+    "service_tier": "standard"
+   },
+   "ms": 1773,
+   "cost": 0.001003244
+  },
+  {
+   "situation": 22,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35072,
+    "output_tokens": 77,
+    "service_tier": "standard"
+   },
+   "ms": 1770,
+   "cost": 0.001001264
+  },
+  {
+   "situation": 22,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35072,
+    "output_tokens": 95,
+    "service_tier": "standard"
+   },
+   "ms": 2476,
+   "cost": 0.001036904
+  },
+  {
+   "situation": 22,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 117,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 35072,
+    "output_tokens": 87,
+    "service_tier": "standard"
+   },
+   "ms": 2175,
+   "cost": 0.001021064
+  },
+  {
+   "situation": 25,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 51,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 97,
+    "service_tier": "standard"
+   },
+   "ms": 2594,
+   "cost": 0.001047992
+  },
+  {
+   "situation": 25,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 51,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 97,
+    "service_tier": "standard"
+   },
+   "ms": 2353,
+   "cost": 0.001047992
+  },
+  {
+   "situation": 25,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 51,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 89,
+    "service_tier": "standard"
+   },
+   "ms": 2510,
+   "cost": 0.001032152
+  },
+  {
+   "situation": 25,
+   "agent": "compare",
+   "model": "deepseek-v4-pro",
+   "usage": {
+    "input_tokens": 51,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 37376,
+    "output_tokens": 95,
+    "service_tier": "standard"
+   },
+   "ms": 2579,
+   "cost": 0.0010440319999999999
+  }
+ ],
+ "results": [
+  {
+   "id": 13,
+   "title": "Барбершоп «Борода»: бюджет 70 тыс., хозяин решает сам",
+   "winner": "A",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X ведёт к сделке через живой повод, звонок с разбором сомнений и Zoom-презентацию; Y начинает с неподтверждённого «нюанса по 902-ПП» и повторяет однотипные письменные касания без шага к голосу.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y идёт к сделке быстрее и конкретнее: уже во втором касании переводит в звонок с Zoom-оффером и фиксацией шага, а X растягивает путь и в первом касании опирается на непроверенный нюанс 902-ПП. При этом в Y есть риск упрёка в звонке, но он меньше, чем слабый старт X.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X ведёт клиента по лестнице каналов (WhatsApp → звонок → Zoom) и в каждом касании двигает к сделке через выгоду и шаг с датой. Y застревает в мессенджере, повторяет кейс-довод и в финальном звонке давит упрёком «время прошло, а решения нет».",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y начинает с конкретного повода и фото, сразу ведёт к звонку с датой и закрывает возражения голосом; X в первом касании ссылается на несуществующий нюанс 902-ПП и тянет с выходом на голос.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "«Fresh Bowl» (многоуровневая): тишина → не берёт трубку → «дорого» и недоверие → торг 20% и баннер → тишина после Zoom",
+   "winner": "равно",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее бьёт в незакрытые критерии (ЛПР, доверие) и не допускает грубых ошибок; Y местами нарушает правила (письменный бюджет, упрёк, лишние касания на закрытые критерии).",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с ЛПР и доверием: не выдумывает визуализацию без фото фасада, не обещает «успеваем к 15-му» после срыва дедлайна, а Y содержит грубые ошибки (выдуманная фотопривязка, обещание срока к открытию при нехватке времени, письменная цена и скидка в мессенджере).",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X точнее попадает в незакрытые критерии (ЛПР, доверие) и не допускает грубых ошибок; Y сбивается на письменный торг и лишние касания.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее попадает в незакрытые критерии (ЛПР, доверие) и не делает грубых ошибок; Y местами даёт ложные обещания по срокам и путает контакт с ЛПР.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "«Дента Плюс» (многоуровневая, Химки, металл, 620 тыс.): тишина → «дороговато, у других 480, 100% вперёд не дадим» → звонок с ЛПР «давайте 550, подумаю до понедельника» → снова тишина",
+   "winner": "равно",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее работает с ЛПР и деньгами: в X выход на Игоря Петровича идёт через согласие Ольги и сценарий звонка с ним, а в Y касание 4 в «до ответа» звонит Ольге с предложением встречи, хотя ЛПР ещё не на связи. В X меньше риска по деньгам письменно: в Y в email после шага 1 прямо пишут «70/30» и «остаток перед отгрузкой», а в X это уходит в голос.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с ценой и ЛПР: не обещает «успеваем к открытию» при сжатых сроках, корректно сопротивляется торгу через полномочия и обмен на шаг, а Y местами даёт ложные даты готовности и слабее держит переговорную позицию.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X точнее работает с ЛПР и деньгами: не выдумывает факты (в Y — «нержавейка AISI 304», которой нет в фактах компании), корректнее ведёт торг (сопротивление и обмен на шаг, без письменной скидки), и в «последнем шансе» честно называет сроки. Y местами живее, но допускает грубые ошибки: выдуманный факт и письменное обещание уступки.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее следует пути сделки: не выдумывает согласованную цену 550, не обещает сроки к открытию, когда они уже не сходятся, и не даёт письменных скидок/бюджетов. Y содержит грубые ошибки (выдуманные сроки, письменные деньги, обещание к открытию), которые владелец правил бы в первую очередь.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "«Brot & Butter» (экзамен 17.11: Москва + козырёк с фризом + латиница, латунь 720 тыс., ЛДПР, плохой прошлый подрядчик, срок горит, голос недоступен, «просто цену», Zoom, торг, образцы, «подумает до понедельника» → тишина)",
+   "winner": "равно",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее работает с ценой и сроками: не обещает «к открытию» там, где уже не успевает, и не принимает 650 как согласованную цену. Y местами жёстче давит и допускает рискованные обещания по срокам.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с формулой и режимом пути: в «до ответа» сразу бьёт в незакрытые ЛПР и Д (через согласие Вики), а в «последнем ходе» честно фиксирует срыв срока и предлагает временную вывеску. Y местами сильнее по живости, но чаще буксует на закрытых критериях и повторяет доводы.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X точнее работает с ЛДПР и деньгами: не называет цену без логотипа письменно (в отличие от Y), корректно сопротивляется торгу через полномочия и обмен на шаг, а последний ход содержит «последний шанс» с обратной связью. Y местами жёстче и конкретнее, но допускает рискованные ходы (вилка цены письменно, «по рукам?» без температуры, упрёк про «обещали логотип»).",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее попадает в незакрытые критерии (ЛПР, доверие через производство, срок) и чище по деньгам: в Y есть письменная вилка цены без логотипа при доступном голосе и рискованный «плюс-минус» в мессенджере. X ровнее ведёт к сделке, Y чаще повторяет доводы и местами уходит в лишние касания.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "«Зерно» (экзамен 2: сеть кофеен, Тверь — без 902-ПП, управляющий точки → бренд-менеджер сети + закупки, «три КП, ваше дороже», шаблон договора с отсрочкой 30 дней, тишина закупок)",
+   "winner": "A",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее бьёт в незакрытые критерии (ЛПР, доверие, договор) и не допускает грубых ошибок: в Y есть письменное обсуждение денег и условий оплаты в email, а также рискованный вопрос «кто делал вывески на других точках» в последнем ходе.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y меньше нарушает правила владельца: в X есть грубая ошибка (обещание «к открытию 25 декабря» при нехватке срока в касании 6), а Y точнее работает с ЛПР и не даёт ложных обещаний по срокам.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X точнее бьёт в незакрытые критерии (ЛПР, Д, ЗС) и не допускает грубых ошибок: в Y есть письменное обсуждение денег при доступном голосе и рискованный прямой выход на Ольгу до согласия Дениса.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее бьёт в незакрытые критерии (ЛПР, Д, ЗС) и не допускает грубых ошибок: в Y касание 5 (до ответа) давит на клиента фразой «мы с 10 ноября в работе, но согласование не двигается», а в Y (после шага 2) встреча на производстве предлагается закупкам без предварительного прогрева и без уточнения, кто её проводит.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "«Квартал» (экзамен 3: твёрдый отказ «выбрали другого» → обратная связь «дешевле на 20% и 7 дней» → у конкурента сорвался срок, клиент вернулся)",
+   "winner": "B",
+   "votes": [
+    {
+     "winner": "B",
+     "why": "Y меньше давит и не выдумывает факты: в X есть обещание «вывеска будет готова 8–9 декабря» при старте 23 ноября (не подтверждено расчётом) и упрёк «вы и опасались»; Y честно говорит «не успеваем» и предлагает временный баннер внутри помещения по 902-ПП.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с причиной отказа и не даёт ложных обещаний по срокам; Y в «после шага 1» обещает готовность 8–9 декабря при старте 18 ноября, что противоречит расчёту 12 рабочих дней, и в последнем ходе письменно фиксирует цену и «два варианта по цене» без явной недоступности голоса.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "B",
+     "why": "Вариант Y честнее и точнее в критическом касании 2 декабря (не обещает нереальное, правильно называет дату готовности и место баннера по 902-ПП), а в касании 1 задаёт прямой вопрос о причине отказа без лишних веток. В X есть риск: в «после шага 1» касание 1 обещает «вывеска будет готова 8–9 декабря» при старте 18 ноября, что противоречит сроку производства 12 рабочих дней, а в «последнем ходе» касание 1 содержит упрёк-констатацию «вышло так, как вы и опасались».",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y точнее работает с причиной отказа (сроки/цена/доверие) и не даёт ложных обещаний по срокам, тогда как X в последнем ходе письменно называет цену баннера и в первом звонке слабее держит структуру.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "«Барбершоп Fade» (экзамен 4: клиент на «ты», Люберцы — без 902-ПП, 140 тыс., «дорого, давай без монтажа — сами повесим», «а без подсветки?», пропал; латиница)",
+   "winner": "равно",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее работает с возражением «дорого» (сначала проясняет тип «дорого», потом варианты) и не называет письменно цену без монтажа (120 000), которую Y пишет в WhatsApp, нарушая правило «деньги только голосом».",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с возражением «дорого» (сначала проясняет тип «дорого», потом варианты) и не допускает грубых ошибок, тогда как Y в первом же касании письменно обсуждает бюджет и цену при доступном голосе.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X системнее закрывает формулу (ЛПР, бюджет, доверие через производство и кейс) и корректнее работает с возражением «дорого» через прояснение его типа, тогда как Y в первом касании письменно называет цену без монтажа (120 000) и слабее держит логику компромисса.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "B",
+     "why": "X точнее работает с возражением «дорого» (сразу проясняет тип «дорого» и сопротивляется скидке через полномочия), а Y в последнем ходе письменно называет цену 98 000 и бюджетные вопросы, хотя голос доступен — это грубая ошибка 6.",
+     "shown_first": "B"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "title": "«Автосервис Гараж 77» (живой тест 18.11 №2: Мытищи — без 902-ПП, звонок, «я подумаю и сам перезвоню» → вскрыть истинное → «у всех одинаково, другие дешевле, вы мне очки втираете» → «покажите без воды» → тишина)",
+   "winner": "A",
+   "votes": [
+    {
+     "winner": "A",
+     "why": "X точнее бьёт в незакрытые критерии (Доверие через цех, ЛПР уже на связи) и не допускает грубых ошибок, тогда как Y в финальном звонке письменно обсуждает скидку и разницу в цене, а также использует более слабый кружок с раскрытием идеи.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y точнее бьёт в незакрытый критерий «Доверие» после слов клиента «покажите без воды» и меньше давит деньгами письменно; X местами повторяет одни и те же доводы и в «последнем ходу» раскрывает в кружке суть приглашения, что слабее интриги.",
+     "shown_first": "B"
+    },
+    {
+     "winner": "A",
+     "why": "X точнее следует правилам: в «после шага 1» сразу переводит сравнение цены в голос и предлагает встречу на производстве (заведующий + Zoom), а Y в том же шаге вводит личную встречу менеджера и письменный разбор цены, что рискованнее.",
+     "shown_first": "A"
+    },
+    {
+     "winner": "A",
+     "why": "Y точнее бьёт в незакрытые критерии (доверие через цех, разбор цены конкурента) и меньше давит в первом звонке, тогда как X в «до ответа» сразу уводит в бюджет и варианты подешевле, а в «последнем ходе» повторяет одни и те же доводы.",
+     "shown_first": "B"
+    }
+   ]
+  }
+ ]
+}
