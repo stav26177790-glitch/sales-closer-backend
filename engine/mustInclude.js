@@ -187,6 +187,7 @@ function applyMustIncludeCheck(reviewerOutput, mustInclude, messageCount) {
     const fix = `Обязательный пункт сделки: ${text}${c.fix ? ` ${c.fix}` : ''}`;
     m.code_checked = true;
     m.fix_instructions = [m.fix_instructions, fix].filter(Boolean).join(' ');
+    m.fix_list = [...(m.fix_list || []), fix];
     missed.push({ item: idx + 1, touchpoint_number: n });
   }
   if (missed.length && (r.verdict === 'ОДОБРЕНО' || !r.verdict)) r.verdict = 'НА ДОРАБОТКУ';

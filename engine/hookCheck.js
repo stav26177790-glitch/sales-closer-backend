@@ -95,6 +95,7 @@ function applyHookCheck(verdict, messages, sourceText) {
     m.code_checked = true;
     m.failed_criteria = [...new Set([...(m.failed_criteria || []), 'hook'])];
     m.fix_instructions = [m.fix_instructions, ...h.fixes].filter(Boolean).join(' ');
+    m.fix_list = [...(m.fix_list || []), ...h.fixes];
   }
   verdict.verdict = 'НА ДОРАБОТКУ';
   return { verdict, hits };

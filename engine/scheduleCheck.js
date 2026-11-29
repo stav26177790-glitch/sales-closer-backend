@@ -111,6 +111,7 @@ function applyScheduleCheck(reviewerOutput, messages, timeline) {
     m.failed_criteria = [...new Set([...(m.failed_criteria || []), 'schedule'])];
     m.code_checked = true;
     m.fix_instructions = [m.fix_instructions, ...h.fixes].filter(Boolean).join(' ');
+    m.fix_list = [...(m.fix_list || []), ...h.fixes];
   }
   if (r.verdict === 'ОДОБРЕНО' || !r.verdict) r.verdict = 'НА ДОРАБОТКУ';
   return { reviewerOutput, hits };

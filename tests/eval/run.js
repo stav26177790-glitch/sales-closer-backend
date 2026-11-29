@@ -213,9 +213,30 @@ function mergeVerdicts(vs) {
   base.judge_votes = ok.length;
   return base;
 }
+// Экзамен 29.11: повтор прицельного прогона 28.11 — в ситуации 25 судья оценил 2 касания из 18 (ответ оборвался), проценты
+// прыгали на 5–10 п.п. Пропущенные касания досылаются судье ещё раз — только они, один вызов.
+function missingKeys(sets, v) {
+  const want = [];
+  const add = (set, x) => { for (const t of x?.touches || []) want.push(`${set}|${Number(t.touchpoint_number)}`); };
+  add('before_reply', sets.before); add('after_reply', sets.after);
+  (sets.stages || []).forEach((x, i) => add(`intermediate_stages[${i}]`, x));
+  const have = new Set((v?.touches || []).map((t) => `${t.set}|${Number(t.n)}`));
+  return want.filter((k) => !have.has(k));
+}
 async function judgeWithCritical(sit, sets, diagnosticSummary) {
   const v = mergeVerdicts(await Promise.all(Array.from({ length: JUDGE_VOTES }, () => judge(sit, sets, diagnosticSummary))));
   if (!v || v.parse_error) return v;
+  const miss = missingKeys(sets, v);
+  if (miss.length) {
+    const only = (set, x) => (x && miss.some((k) => k.startsWith(`${set}|`)) ? { ...x, touches: x.touches.filter((t) => miss.includes(`${set}|${Number(t.touchpoint_number)}`)) } : null);
+    const part = { before: only('before_reply', sets.before), after: only('after_reply', sets.after), stages: (sets.stages || []).map((x, i) => only(`intermediate_stages[${i}]`, x) || { ...x, touches: [] }) };
+    try {
+      const add = await judge(sit, part, diagnosticSummary);
+      const got = (add?.touches || []).filter((t) => miss.includes(`${t.set}|${Number(t.n)}`));
+      v.touches = [...(v.touches || []), ...got.map((t) => ({ ...t, votes: [t.send], rejudged_missing: true }))];
+      v.missing_rejudged = got.length;
+    } catch (e) { v.missing_rejudge_error = e.message; }
+  }
   const steps = sit.steps || [];
   const conv = (k) => [sit.first, ...steps.slice(0, k).map((x) => `--- ${x.label} (сегодня ${x.today}) ---\n${x.text}`)].join('\n\n');
   // Шаг 5 (20.11): судья грубых ошибок звучал один раз, а любая его находка ставит касанию «нет» — тройной основной

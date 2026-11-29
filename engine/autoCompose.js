@@ -67,11 +67,33 @@ function spokenPart(m) {
 // Аудит «глупых ошибок» 20.11: «Это [Имя менеджера] из «Яркой Рекламы»» — в 258 из 1096 касаний прогонов.
 // Имя менеджера есть в материалах («Я — Дмитрий, менеджер») — подставляем кодом, без круга правок.
 const MANAGER_NAME_RE = /(?:^|[\s.(])я\s*[—–-]\s*([А-ЯЁ][а-яё]{2,15})(?=[\s,.)])|меня зовут\s+([А-ЯЁ][а-яё]{2,15})|менеджер[а]?\s*[—:–-]\s*([А-ЯЁ][а-яё]{2,15})/i;
+const { grossFirst } = require('./fixPriority');
 function fillManagerName(out, sourceText) {
   const m = String(sourceText || '').match(MANAGER_NAME_RE);
   const name = m && (m[1] || m[2] || m[3]);
   if (!name) return out;
   for (const x of messagesOf(out)) if (x && typeof x.body === 'string') x.body = x.body.replace(/\[(имя менеджера|имя|ваше имя|Имя менеджера|Имя)\]/g, name);
+  return out;
+}
+// Экзамен 29.11 (ситуация 20, «Зерно», Тверь): «Это [Имя] из «Яркой Рекламы»» (имени менеджера в переписке нет)
+// и «проверить по 902-ПП требования к вывеске в Твери» в подготовке к касанию. Правит код, без кругов писателя.
+function tidyTouches(out, sourceText) {
+  fillManagerName(out, sourceText);
+  const { MOSCOW_RE, NOT_MOSCOW_RE } = require('./geo');
+  const src = String(sourceText || '');
+  const notMoscow = NOT_MOSCOW_RE.test(src) || !MOSCOW_RE.test(src);
+  for (const x of messagesOf(out)) {
+    if (!x || typeof x !== 'object') continue;
+    if (typeof x.body === 'string') {
+      x.body = x.body
+        .replace(/Это \[(?:имя менеджера|имя|ваше имя|Имя менеджера|Имя)\] из «/g, 'Это менеджер «')
+        .replace(/Это \[(?:имя менеджера|имя|ваше имя|Имя менеджера|Имя)\],\s*«/g, 'Это «')
+        .replace(/,?\s*\[(?:имя менеджера|ваше имя|Имя менеджера)\]/g, '');
+    }
+    if (notMoscow && x.hook && typeof x.hook.prep === 'string' && /902/.test(x.hook.prep)) {
+      x.hook.prep = x.hook.prep.split(/(?<=;)\s*|(?<=\.)\s+/).filter((c) => !/902/.test(c)).join(' ').replace(/;\s*$/, '.').replace(/\s{2,}/g, ' ').trim();
+    }
+  }
   return out;
 }
 function codeChecks(composerOutput, timeline, plan, sourceText, sentHistory = []) {
@@ -105,6 +127,7 @@ function codeChecks(composerOutput, timeline, plan, sourceText, sentHistory = []
       x.code_checked = true;
       x.failed_criteria = ['channel_fit'];
       x.fix_instructions = `Сократить: ${len} из ${max} символов для этого канала. Обязательные пункты не выбрасывать — перенести в другое касание.`;
+      x.fix_list = [...(x.fix_list || []), x.fix_instructions];
       r.verdict = 'НА ДОРАБОТКУ';
     }
   });
@@ -118,6 +141,7 @@ function codeChecks(composerOutput, timeline, plan, sourceText, sentHistory = []
     x.code_checked = true;
     x.failed_criteria = [...new Set([...(x.failed_criteria || []), 'circle_format'])];
     x.fix_instructions = [x.fix_instructions, 'Кружок — это речь менеджера в камеру на 20–40 секунд: живые фразы от первого лица, без вложений в квадратных скобках и без списков. Ничего не «показывать» в кадре и не рассказывать о других работах — только повод, участие и один шаг; сроки — одной фразой.'].filter(Boolean).join(' ');
+    x.fix_list = [...(x.fix_list || []), 'Кружок — это речь менеджера в камеру на 20–40 секунд: живые фразы от первого лица, без вложений в квадратных скобках и без списков. Ничего не «показывать» в кадре и не рассказывать о других работах — только повод, участие и один шаг; сроки — одной фразой.'];
     r.verdict = 'НА ДОРАБОТКУ';
   });
   // Воронка владельца: касания после КП чередуются экспертное / эмпатичное.
@@ -149,6 +173,7 @@ function codeChecks(composerOutput, timeline, plan, sourceText, sentHistory = []
       x.code_checked = true;
       x.failed_criteria = [...new Set([...(x.failed_criteria || []), 'alternation'])];
       x.fix_instructions = [x.fix_instructions, `Два ${k === 'экспертное' ? 'экспертных' : 'эмпатичных'} касания подряд (${prev.n} и ${x.touchpoint_number}) — по воронке их чередуем: сделать это касание ${k === 'экспертное' ? 'эмпатичным (короткое видео-кружок)' : 'экспертным'} или поменять порядок.`].filter(Boolean).join(' ');
+      x.fix_list = [...(x.fix_list || []), `Два ${k === 'экспертное' ? 'экспертных' : 'эмпатичных'} касания подряд (${prev.n} и ${x.touchpoint_number}) — по воронке их чередуем: сделать это касание ${k === 'экспертное' ? 'эмпатичным (короткое видео-кружок)' : 'экспертным'} или поменять порядок.`];
       r.verdict = 'НА ДОРАБОТКУ';
     }
     if (k) prev = { kind: k, n: r.messages_reviewed[i].touchpoint_number };
@@ -279,7 +304,9 @@ function verdictOf(r) {
  * @returns { composer_output, reviewer_output, approved, rounds, reviews }
  */
 async function composeUntilReady(baseInput, deal, opts = {}) {
-  return criticalGate(await composeCore(baseInput, deal, opts), baseInput, deal);
+  const res = await criticalGate(await composeCore(baseInput, deal, opts), baseInput, deal);
+  if (res && res.composer_output) tidyTouches(res.composer_output, sourceTextOf(baseInput));
+  return res;
 }
 async function composeCore(baseInput, deal, { feedback, channelHistory, startWith } = {}) {
   const stage = (text) => setStage(deal.id, text);
@@ -344,7 +371,7 @@ async function composeCore(baseInput, deal, { feedback, channelHistory, startWit
         : fresh;
     }
     skipCompose = false;
-    fillManagerName(composerOutput, sourceTextOf(baseInput));
+    tidyTouches(composerOutput, sourceTextOf(baseInput));
     if (sentHistory.length && composerOutput && typeof composerOutput === 'object') composerOutput._sent_history = sentHistory;
     cur = { ...cur, last_composer_output: composerOutput };
 
@@ -355,6 +382,9 @@ async function composeCore(baseInput, deal, { feedback, channelHistory, startWit
 
     const code = codeChecks(composerOutput, timeline, deal.last_strategy_output?.touch_plan, sourceTextOf(baseInput), sentHistory);
     if (code.verdict !== 'ОДОБРЕНО') { trace.push(`код вернул ${bad(code)}`); for (const m of code.messages_reviewed) if (m.verdict !== 'ОДОБРЕНО') failCount[m.touchpoint_number] = (failCount[m.touchpoint_number] || 0) + 1; }
+    // Экзамен 29.11: со второго возврата касания — только грубые замечания (стиль — потом); подпись «нет прогресса»
+    // считается уже по ним, поэтому неисправимый стиль больше не останавливает исправление грубой ошибки.
+    grossFirst(code, failCount);
     // Оптимизация 20.11 (разбор 112 наборов касаний): в 83 код дважды подряд возвращал те же касания с теми же
     // замечаниями — дальше переписывание почти не помогало (исправилось 11 из 83), а стоило ещё 99 кругов
     // писателя (≈ 30–40 с и деньги на круг). Нет прогресса — дальше не крутим: остаток уходит критику и в разбор.
@@ -563,4 +593,4 @@ function done(composerOutput, reviewerOutput, approved, rounds, reviews, extra =
   return { composer_output: out, reviewer_output: reviewerOutput, approved, rounds, reviews };
 }
 
-module.exports = { fillManagerName, runCritic, criticVerdict, composeUntilReady, codeChecks, channelKey, messagesOf, applySeverity, applyCodeOwnership, isForwardMaterial };
+module.exports = { fillManagerName, tidyTouches, runCritic, criticVerdict, composeUntilReady, codeChecks, channelKey, messagesOf, applySeverity, applyCodeOwnership, isForwardMaterial };

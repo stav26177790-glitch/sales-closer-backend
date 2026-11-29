@@ -253,6 +253,30 @@ function shingles(text, k = 5) {
   }
   return out;
 }
+// Экзамен 29.11: «Повтор довода» — главная причина «с правкой» во всех трёх полных прогонах (8 / 14 / 16). Модель
+// повторяет то, чего нет в списке доводов и «словах выгоды»: три причины из образца слово в слово на трёх этапах
+// («ведёт проект один человек — я — от макета до монтажа»), кейс «Kaufman» во втором и четвёртом касании.
+// Общие правила: цепочка из 7 слов подряд (любых, кроме шаблонов владельца и цифр) и кейс компании по названию.
+function longShingles(text, k = 7) {
+  // Приветствие, «это Анна, «Яркая Реклама»», «удобно минуту?» — служебное, повторяется в каждом звонке.
+  const SERVICE_RE = /добр(ый|ое|ого) (день|вечер|утро)|здравствуйте|привет|^\s*это [а-яё]+|удобно|минут|\[пауза\]|\[выслушать\]/i;
+  const body = String(text || '').split(/сообщение после звонка/i)[0].split(/(?<=[.!?\n])\s*/).filter((x) => !SERVICE_RE.test(x) && !REPEAT_OK_RE.test(x.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9\s-]/g, ' ').replace(/\s+/g, ' '))).join(' ');
+  const w = body.toLowerCase().replace(/ё/g, 'е').replace(/\[[^\]]*\]/g, ' ').replace(/[^а-яa-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  const out = new Set();
+  for (let i = 0; i + k <= w.length; i++) {
+    const s = w.slice(i, i + k).join(' ');
+    if (/\d/.test(s) || REPEAT_OK_RE.test(s)) continue;
+    out.add(`L|${s}`);
+  }
+  return out;
+}
+const casesIn = (text) => {
+  const { CASE_NAMES } = require('./cases');
+  const t = String(text || '').split(/сообщение после звонка/i)[0].toLowerCase();
+  return [...new Set(CASE_NAMES.filter((c) => c.length >= 4 && t.includes(c.toLowerCase())).map((c) => c.toLowerCase().replace(/^смоук дог$/, 'smoke dog').replace(/^кауфман$/, 'kaufman').replace(/^н-дорс$/, 'н·дорс')))];
+};
+// Письмо для пересылки ЛПР — может повторить кейс, сказанный контакту (передача, не повтор; владелец 16.11).
+const FORWARD_RE = /переслать|перешлите|для (руководител|владельц|собственник|директор)|передать (руководител|владельц|собственник)/i;
 function repeatedPhrases(messages, plan = null, sentHistory = []) {
   const byN = new Map((plan || []).map((p) => [p.touchpoint_number, p]));
   const seen = new Map();
@@ -262,15 +286,21 @@ function repeatedPhrases(messages, plan = null, sentHistory = []) {
   const mainWho = String((plan || [])[0]?.recipient || '').split(/[\s(,→]/)[0].toLowerCase();
   for (const h of sentHistory || []) {
     const who = mainWho || whoOf(h);
-    for (const s of shingles(h?.body)) { const k = `${who}|${s}`; if (!seen.has(k)) seen.set(k, 'прошлого хода (уже сказано клиенту)'); }
+    for (const s of [...shingles(h?.body), ...longShingles(h?.body)]) { const k = `${who}|${s}`; if (!seen.has(k)) seen.set(k, 'прошлого хода (уже сказано клиенту)'); }
+    for (const c of casesIn(h?.body)) if (!seen.has(`кейс|${c}`)) seen.set(`кейс|${c}`, 'прошлого хода (уже сказано клиенту)');
   }
   for (const [i, m] of (messages || []).entries()) {
     const n = Number(m?.touchpoint_number ?? i + 1);
     // Адресат из плана / касания — надёжнее первого слова текста («Сделаем быстро…» — не имя).
     const known = String(m?.recipient || byN.get(n)?.recipient || '').split(/[\s(,→]/)[0].toLowerCase();
     const who = known || whoOf(m);
-    const sh = shingles(m?.body);
+    const sh = new Set([...shingles(m?.body), ...longShingles(m?.body)]);
     let hit = null;
+    if (!FORWARD_RE.test(String(m?.body || ''))) for (const c of casesIn(m?.body)) {
+      const k = `кейс|${c}`;
+      if (seen.has(k) && !hit) hit = { phrase: `кейс «${c}»`, firstIn: seen.get(k), isCase: true };
+      if (!seen.has(k)) seen.set(k, n);
+    }
     for (const s of sh) { const k = `${who}|${s}`; if (seen.has(k) && !hit) hit = { phrase: s, firstIn: seen.get(k) }; }
     // Живой тест 19.11 («Рёбра & Угли»): Армену в касании 1 и 4 — тот же заход «в целом решение подходит? вы же видели
     // своими глазами», «переговорщик» дважды, «одно из трёх» и «чем пожертвовать» повторно. Приём отработки
@@ -636,7 +666,9 @@ function findPlanIssues(messages, plan, sourceText = '', sentHistory = []) {
     if (i === 0 && (plan || [])[0]?.path_mode === 'step' && STEP_EXPENSIVE_RE.test(String(sourceText || '').slice(-700)) && !TORG_COND_RE.test(String(sourceText || '').slice(-400)) && !CLARIFY_RE.test(t)
       && (VOICE_CHANNEL_RE.test(channel) || noVoice)) fixes.push(CLARIFY_FIX);
     for (const r of phraseRepeats.filter((x) => x.touchpoint_number === n && /^приём/.test(x.phrase))) fixes.push(`Повтор ${r.phrase} — уже был в касании ${r.firstIn} тому же человеку. Приём отработки — один раз за путь: здесь другой ход (Зеркало, полномочия в обмен на шаг, вариант под бюджет с честным риском, закрывающий вопрос) — иначе звучит как скрипт (владелец 19.11).`);
-    for (const r of phraseRepeats.filter((x) => x.touchpoint_number === n && !/^приём/.test(x.phrase))) fixes.push(`Повтор формулировки «…${r.phrase}…» — уже было в касании ${r.firstIn} тому же человеку. Тот же смысл — другими словами или другая выгода (владелец: «смысл + вариативность, не мантра»).`);
+    for (const r of phraseRepeats.filter((x) => x.touchpoint_number === n && x.isCase)) fixes.push(`Повтор довода: ${r.phrase} уже был в касании ${r.firstIn}. Здесь — другой довод (визуализация, ОТК и договор, оплата 70/30, слот, встреча на производстве) или другой кейс того же типа бизнеса; один кейс — один раз (владелец 16.11).`);
+    for (const r of phraseRepeats.filter((x) => x.touchpoint_number === n && !x.isCase && !/^приём/.test(x.phrase))) r.phrase = String(r.phrase).replace(/^L\|/, '');
+    for (const r of phraseRepeats.filter((x) => x.touchpoint_number === n && !x.isCase && !/^приём/.test(x.phrase))) fixes.push(`Повтор формулировки «…${r.phrase}…» — уже было в касании ${r.firstIn} тому же человеку. Тот же смысл — другими словами или другая выгода (владелец: «смысл + вариативность, не мантра»).`);
     for (const r of repeats.filter((x) => x.touchpoint_number === n)) fixes.push(`Повтор довода: «${r.key}» уже был в касании ${r.firstIn}. Здесь — другой инструмент (визуализация, ОТК и договор, оплата 70/30, слот под дату, кейс, встреча на производстве) или другой ход; одно и то же не повторять (владелец 16.11).`);
     if (fixes.length) out.push({ touchpoint_number: n, fixes });
   });
@@ -654,6 +686,7 @@ function applyPlanChecks(verdict, messages, plan, sourceText = '', sentHistory =
     m.code_checked = true;
     m.failed_criteria = [...new Set([...(m.failed_criteria || []), 'plan'])];
     m.fix_instructions = [m.fix_instructions, ...h.fixes].filter(Boolean).join(' ');
+    m.fix_list = [...(m.fix_list || []), ...h.fixes];
   }
   verdict.verdict = 'НА ДОРАБОТКУ';
   return { verdict, hits };
