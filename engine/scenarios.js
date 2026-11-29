@@ -202,7 +202,12 @@ function attachScenarios(steps, source, addHow, { step = false, voiceOk = true, 
     if (first) {
       const sc = found[0];
       // Канал не меняем: в переписке при доступном голосе верный ход — позвать к разговору (checkScenario это принимает).
-      addHow(first, cardFor(first, sc, source, trustOk));
+      // Прицельный 29.11 («Зерно», «ваше дороже»): карточка звонка в письменном касании — писатель переносил её в
+      // мессенджер («в целом подходит? [пауза] … что входит в наши 290 000 ₽»), три замечания спорили, 4 круга без толку.
+      const written = sc.voice && voiceOk && !VOICE_CH_RE.test(first.channel || '');
+      addHow(first, written
+        ? 'ДЕНЬГИ — ГОЛОСОМ: в этом письменном касании цену, «что входит» и «дорого» не разбирать. Только позвать к короткому разговору одной фразой с днём и временем: «по цене удобнее голосом — 5–10 минут: сегодня в 16:00 или завтра в 11:00?». Разбор — уже в звонке.'
+        : cardFor(first, sc, source, trustOk));
       first.scenarios = [...new Set([...(first.scenarios || []), sc.id])];
       used.add(first);
       found.shift();
@@ -235,7 +240,8 @@ function checkScenario(text, ids, { channel = '', voiceOk = true, source = '' } 
   for (const id of ids || []) {
     const sc = SCENARIOS.find((s) => s.id === id);
     if (!sc) continue;
-    if (sc.voice && voiceOk && !VOICE_CH_RE.test(channel) && /созвон|голосом|набер|позвон|наберу/i.test(t)) continue;
+    // Прицельный 29.11 («Зерно»): «это 15 минут в Zoom или по телефону» — тоже приглашение к разговору.
+    if (sc.voice && voiceOk && !VOICE_CH_RE.test(channel) && /созвон|голосом|набер|позвон|наберу|по телефону|в zoom|в зум|звонок/i.test(t)) continue;
     if (!sc.check(t, source)) out.push(sc.fix);
     // «Дорого» в переписке (владелец, файл 26): не длинное обоснование — кружок / фото вариантов + короткий вопрос.
     if (id === 'dorogo' && !VOICE_CH_RE.test(channel) && !/кружок|видео/i.test(channel) && longJustification(t)) out.push(DOROGO_WRITTEN_FIX);

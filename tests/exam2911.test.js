@@ -65,4 +65,26 @@ check('3. «Это [Имя] из «Яркой Рекламы»» без имен
   assert.ok(/902/.test(msk.messages[0].hook.prep), 'Москва (даже на Тверской) — 902-ПП остаётся');
 });
 
+// ── Прицельный прогон 29.11 (ed9f0c6) ──
+const { findBannedPhrases } = require('../engine/phraseCheck');
+const { checkScenario } = require('../engine/scenarios');
+const srcOf = (id, upto = 99) => { const s = SITUATIONS.find((x) => x.id === id); return [s.first, ...(s.steps || []).slice(0, upto).map((x) => x.text)].join('\n\n'); };
+const banned = (body, src) => findBannedPhrases([{ touchpoint_number: 1, channel: 'Звонок', body }], src).flatMap((x) => x.fixes || [x.fix]);
+check('4. «Ты говорил «подумаю до конца недели» — неделя прошла» — упрёк; «Ты говорил, что был негативный опыт» — клиент не говорил', () => {
+  assert.ok(banned('Тимур, привет! Ты говорил «подумаю до конца недели» — неделя прошла, решил набрать.', srcOf(13)).length);
+  assert.ok(banned('Тимур, привет! Ты говорил, что был негативный опыт с прошлым подрядчиком — хочу, чтобы ты не рисковал.', srcOf(22)).some((f) => /не говорил/.test(f)));
+  // Настоящие слова клиента — можно.
+  assert.ok(!banned('Тимур, привет! Ты писал, что вывеску видно с дороги плохо — давай покажу, как решим.', 'Тимур (12.11): вывеску с дороги видно плохо, хочу ярче. '.repeat(8)).some((f) => /не говорил/.test(f)));
+});
+check('5. Дата готовности «будет у вас 11–14 декабря» при расчёте 8–9 декабря — на правку; расчётная дата — можно', () => {
+  const plan = [{ touchpoint_number: 3, channel: 'Звонок', facts: { permanent_ready_if_start_that_day: '8 декабря (вт) – 9 декабря (ср)' } }];
+  const bad = findPlanIssues([{ touchpoint_number: 3, channel: 'Звонок', body: 'Тогда фиксирую слот, и вывеска будет у вас 11–14 декабря. По рукам?' }], plan, srcOf(21, 1)).flatMap((x) => x.fixes);
+  assert.ok(bad.some((f) => /не из расчёта/.test(f)), bad.join(' | '));
+  const ok = findPlanIssues([{ touchpoint_number: 3, channel: 'Звонок', body: 'Тогда фиксирую слот, и вывеска будет готова 8–9 декабря. По рукам?' }], plan, srcOf(21, 1)).flatMap((x) => x.fixes);
+  assert.ok(!ok.some((f) => /не из расчёта/.test(f)), ok.join(' | '));
+});
+check('6. «Дорого» в письменном касании: приглашение «15 минут в Zoom или по телефону» — принято, разбор цены там не требуется', () => {
+  assert.equal(checkScenario('Денис, добрый день! По цене удобнее голосом — это 15 минут в Zoom или по телефону. Сегодня в 16:00 или завтра в 11:00?', ['dorogo'], { channel: 'Мессенджер', voiceOk: true }).length, 0);
+});
+
 console.log(`exam2911: ${n} проверок пройдено`);
