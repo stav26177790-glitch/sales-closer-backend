@@ -614,23 +614,26 @@ async function compareRuns(fileA, fileB) {
     const sit = SITUATIONS.find((x) => x.id === ra.id);
     if (!rb || !sit || !(ra.touches || []).length || !(rb.touches || []).length) continue;
     const votes = [];
-    for (const [k, swap] of [[0, false], [1, true], [2, Math.random() < 0.5]]) {
+    // 29.11: судья выбирал показанный первым в 24 голосах из 32 — порядок поровну (2 + 2), победа засчитывается,
+    // только если вариант выигрывает при ОБОИХ порядках показа и в большинстве голосов.
+    for (const [k, swap] of [[0, false], [1, true], [2, false], [3, true]]) {
       const [X, Y] = swap ? [rb, ra] : [ra, rb];
       const user = JSON.stringify({ situation: sit.title, today: process.env.KLOUZER_TODAY, deal: sit.deal,
         conversation: sit.steps ? [sit.first, ...sit.steps.map((x) => `--- ${x.label} (сегодня ${x.today}) ---\n${x.text}`)].join('\n\n') : [sit.first, sit.reply].filter(Boolean).join('\n\n--- ответ клиента ---\n\n'),
         X: setsOf(X), Y: setsOf(Y) }, null, 1);
       const startedAt = Date.now();
       try {
-        const r = await client.messages.create({ model, max_tokens: 600, temperature: k === 0 ? 0 : 0.3, system: SYS, messages: [{ role: 'user', content: user }], ...PROVIDER.extraParams });
+        const r = await client.messages.create({ model, max_tokens: 600, temperature: k < 2 ? 0 : 0.4, system: SYS, messages: [{ role: 'user', content: user }], ...PROVIDER.extraParams });
         calls.push({ situation: sit.id, agent: 'compare', model, usage: r.usage, ms: Date.now() - startedAt, cost: costOf(model, r.usage) });
         const text = r.content.filter((c) => c.type === 'text').map((c) => c.text || '').join('');
         const v = JSON.parse((text.match(/\{[\s\S]*\}/) || [text])[0]);
         const w = v.winner === 'равно' ? 'равно' : ((v.winner === 'X') !== swap ? 'A' : 'B');
-        votes.push({ winner: w, why: v.why });
+        votes.push({ winner: w, why: v.why, shown_first: swap ? 'B' : 'A' });
       } catch (e) { votes.push({ winner: '?', why: e.message }); }
     }
     const cnt = (w) => votes.filter((v) => v.winner === w).length;
-    const winner = cnt('?') >= 2 ? 'ошибка' : cnt('A') >= 2 ? 'A' : cnt('B') >= 2 ? 'B' : 'равно';
+    const wonBothOrders = (w) => votes.some((v) => v.winner === w && v.shown_first === 'A') && votes.some((v) => v.winner === w && v.shown_first === 'B');
+    const winner = cnt('?') >= 2 ? 'ошибка' : (cnt('A') >= 3 && wonBothOrders('A')) ? 'A' : (cnt('B') >= 3 && wonBothOrders('B')) ? 'B' : 'равно';
     results.push({ id: sit.id, title: sit.title, winner, votes });
     console.log(`← ${sit.id}: ${winner} (${votes.map((v) => v.winner).join(' ')})`);
   }
@@ -641,6 +644,9 @@ async function compareRuns(fileA, fileB) {
     ...results.map((r) => `| ${r.id} | ${String(r.title).slice(0, 40)} | **${r.winner}** | ${r.votes.map((v) => v.winner).join(' ')} | ${String(r.votes[0]?.why || '').replace(/\|/g, '/').slice(0, 200)} |`)];
   fs.writeFileSync(path.join(OUT, 'report.md'), L.join('\n'));
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({ compare: [fileA, fileB], calls, results }, null, 1));
+  const firstPick = results.flatMap((r) => r.votes).filter((v) => v.winner === v.shown_first).length;
+  L.splice(3, 0, `Перекос порядка: показанный первым выбран в ${firstPick} голосах из ${results.length * 4} (без перекоса — около половины).`, '');
+  fs.writeFileSync(path.join(OUT, 'report.md'), L.join('\n'));
   console.log(`Готово. Лучше A: ${a}, B: ${b}. Цена: $${calls.reduce((s, c) => s + c.cost, 0).toFixed(2)}`);
 }
 
