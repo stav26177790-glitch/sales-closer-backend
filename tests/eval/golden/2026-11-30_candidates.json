@@ -17,7 +17,8 @@
    "before_reply",
    4
   ],
-  "position": "4/5"
+  "position": "4/5",
+  "owner": "с правкой"
  },
  {
   "n": 2,
@@ -42,7 +43,8 @@
    "intermediate_stages[0]",
    1
   ],
-  "position": "1/1"
+  "position": "1/1",
+  "owner": "как есть"
  },
  {
   "n": 3,
@@ -62,7 +64,8 @@
    "before_reply",
    3
   ],
-  "position": "3/6"
+  "position": "3/6",
+  "owner": "с правкой"
  },
  {
   "n": 4,
@@ -87,7 +90,8 @@
    "after_reply",
    2
   ],
-  "position": "2/2"
+  "position": "2/2",
+  "owner": "с правкой"
  },
  {
   "n": 5,
@@ -112,7 +116,8 @@
    "after_reply",
    3
   ],
-  "position": "3/4"
+  "position": "3/4",
+  "owner": "с правкой"
  },
  {
   "n": 6,
@@ -137,7 +142,8 @@
    "before_reply",
    1
   ],
-  "position": "1/7"
+  "position": "1/7",
+  "owner": "как есть"
  },
  {
   "n": 7,
@@ -157,7 +163,8 @@
    "before_reply",
    5
   ],
-  "position": "5/6"
+  "position": "5/6",
+  "owner": "с правкой"
  },
  {
   "n": 8,
@@ -177,7 +184,8 @@
    "before_reply",
    2
   ],
-  "position": "2/5"
+  "position": "2/5",
+  "owner": "с правкой"
  },
  {
   "n": 9,
@@ -197,7 +205,8 @@
    "after_reply",
    2
   ],
-  "position": "2/4"
+  "position": "2/4",
+  "owner": "с правкой"
  },
  {
   "n": 10,
@@ -222,7 +231,8 @@
    "intermediate_stages[1]",
    1
   ],
-  "position": "1/6"
+  "position": "1/6",
+  "owner": "как есть"
  },
  {
   "n": 11,
@@ -247,7 +257,8 @@
    "intermediate_stages[1]",
    4
   ],
-  "position": "4/6"
+  "position": "4/6",
+  "owner": "как есть"
  },
  {
   "n": 12,
@@ -272,7 +283,8 @@
    "before_reply",
    3
   ],
-  "position": "3/7"
+  "position": "3/7",
+  "owner": "с правкой"
  },
  {
   "n": 13,
@@ -297,7 +309,8 @@
    "before_reply",
    6
   ],
-  "position": "2/3"
+  "position": "2/3",
+  "owner": "как есть"
  },
  {
   "n": 14,
@@ -322,7 +335,8 @@
    "intermediate_stages[0]",
    3
   ],
-  "position": "3/3"
+  "position": "3/3",
+  "owner": "нет"
  },
  {
   "n": 15,
@@ -347,7 +361,8 @@
    "before_reply",
    5
   ],
-  "position": "2/3"
+  "position": "2/3",
+  "owner": "с правкой"
  },
  {
   "n": 16,
@@ -372,7 +387,8 @@
    "before_reply",
    1
   ],
-  "position": "1/3"
+  "position": "1/3",
+  "owner": "с правкой"
  },
  {
   "n": 17,
@@ -397,7 +413,8 @@
    "before_reply",
    1
   ],
-  "position": "1/4"
+  "position": "1/4",
+  "owner": "с правкой"
  },
  {
   "n": 18,
@@ -422,7 +439,8 @@
    "after_reply",
    2
   ],
-  "position": "2/5"
+  "position": "2/5",
+  "owner": "с правкой"
  },
  {
   "n": 19,
@@ -451,7 +469,8 @@
    "before_reply",
    2
   ],
-  "position": "2/4"
+  "position": "2/4",
+  "owner": "с правкой"
  },
  {
   "n": 20,
