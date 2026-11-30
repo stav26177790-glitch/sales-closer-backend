@@ -16,7 +16,8 @@
    16,
    "before_reply",
    4
-  ]
+  ],
+  "position": "4/5"
  },
  {
   "n": 2,
@@ -40,7 +41,8 @@
    20,
    "intermediate_stages[0]",
    1
-  ]
+  ],
+  "position": "1/1"
  },
  {
   "n": 3,
@@ -59,7 +61,8 @@
    22,
    "before_reply",
    3
-  ]
+  ],
+  "position": "3/6"
  },
  {
   "n": 4,
@@ -83,7 +86,8 @@
    12,
    "after_reply",
    2
-  ]
+  ],
+  "position": "2/2"
  },
  {
   "n": 5,
@@ -107,7 +111,8 @@
    18,
    "after_reply",
    3
-  ]
+  ],
+  "position": "3/4"
  },
  {
   "n": 6,
@@ -131,7 +136,8 @@
    19,
    "before_reply",
    1
-  ]
+  ],
+  "position": "1/7"
  },
  {
   "n": 7,
@@ -150,7 +156,8 @@
    11,
    "before_reply",
    5
-  ]
+  ],
+  "position": "5/6"
  },
  {
   "n": 8,
@@ -169,7 +176,8 @@
    16,
    "before_reply",
    2
-  ]
+  ],
+  "position": "2/5"
  },
  {
   "n": 9,
@@ -188,7 +196,8 @@
    17,
    "after_reply",
    2
-  ]
+  ],
+  "position": "2/4"
  },
  {
   "n": 10,
@@ -212,7 +221,8 @@
    25,
    "intermediate_stages[1]",
    1
-  ]
+  ],
+  "position": "1/6"
  },
  {
   "n": 11,
@@ -236,7 +246,8 @@
    25,
    "intermediate_stages[1]",
    4
-  ]
+  ],
+  "position": "4/6"
  },
  {
   "n": 12,
@@ -260,7 +271,8 @@
    20,
    "before_reply",
    3
-  ]
+  ],
+  "position": "3/7"
  },
  {
   "n": 13,
@@ -284,7 +296,8 @@
    20,
    "before_reply",
    6
-  ]
+  ],
+  "position": "2/3"
  },
  {
   "n": 14,
@@ -308,7 +321,8 @@
    21,
    "intermediate_stages[0]",
    3
-  ]
+  ],
+  "position": "3/3"
  },
  {
   "n": 15,
@@ -332,7 +346,8 @@
    18,
    "before_reply",
    5
-  ]
+  ],
+  "position": "2/3"
  },
  {
   "n": 16,
@@ -356,7 +371,8 @@
    23,
    "before_reply",
    1
-  ]
+  ],
+  "position": "1/3"
  },
  {
   "n": 17,
@@ -380,7 +396,8 @@
    13,
    "before_reply",
    1
-  ]
+  ],
+  "position": "1/4"
  },
  {
   "n": 18,
@@ -404,7 +421,8 @@
    22,
    "after_reply",
    2
-  ]
+  ],
+  "position": "2/5"
  },
  {
   "n": 19,
@@ -432,7 +450,8 @@
    13,
    "before_reply",
    2
-  ]
+  ],
+  "position": "2/4"
  },
  {
   "n": 20,
@@ -456,7 +475,8 @@
    22,
    "after_reply",
    3
-  ]
+  ],
+  "position": "3/6"
  },
  {
   "n": 21,
@@ -488,7 +508,8 @@
    9,
    "after_reply",
    2
-  ]
+  ],
+  "position": "2/3"
  },
  {
   "n": 22,
@@ -512,7 +533,8 @@
    24,
    "intermediate_stages[1]",
    2
-  ]
+  ],
+  "position": "2/2"
  },
  {
   "n": 23,
@@ -536,7 +558,8 @@
    13,
    "before_reply",
    1
-  ]
+  ],
+  "position": "1/4"
  },
  {
   "n": 24,
@@ -555,7 +578,8 @@
    19,
    "before_reply",
    6
-  ]
+  ],
+  "position": "6/7"
  },
  {
   "n": 25,
@@ -579,7 +603,8 @@
    17,
    "intermediate_stages[0]",
    2
-  ]
+  ],
+  "position": "2/6"
  },
  {
   "n": 26,
@@ -603,7 +628,8 @@
    17,
    "intermediate_stages[1]",
    1
-  ]
+  ],
+  "position": "1/1"
  },
  {
   "n": 27,
@@ -622,7 +648,8 @@
    17,
    "intermediate_stages[1]",
    4
-  ]
+  ],
+  "position": "4/4"
  },
  {
   "n": 28,
@@ -641,7 +668,8 @@
    25,
    "before_reply",
    2
-  ]
+  ],
+  "position": "2/4"
  },
  {
   "n": 29,
@@ -660,7 +688,8 @@
    19,
    "intermediate_stages[1]",
    3
-  ]
+  ],
+  "position": "3/3"
  },
  {
   "n": 30,
@@ -679,6 +708,7 @@
    18,
    "intermediate_stages[1]",
    2
-  ]
+  ],
+  "position": "2/5"
  }
 ]
